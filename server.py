@@ -1,25 +1,25 @@
 import socket
 import threading
 
-HOST = '[IP_ADDRESS]' # รับการเชื่อมต่อจากทุก IP ในวงแลน
+HOST = '0.0.0.0' # รับการเชื่อมต่อจากทุก IP ในวงแลน
 PORT = 5000
 
 clients = []
 nicknames = []
 
-def broadcast(message): 
+def broadcast(message):
     # ทำหน้าที่ส่งข้อความกระจายไปยังผู้ใช้ (client) ทุกคนที่กำลังเชื่อมต่ออยู่
-    for client in clients: 
-        try: 
-            client.send(message) 
-        except: 
-            continue 
+    for client in clients:
+        try:
+            client.send(message)
+        except:
+            continue
 
-def handle(client): 
+def handle(client):
     # ฟังข้อความจากผู้ใช้แต่ละคน พิมพ์มาปุ๊บก็ส่งต่อให้ broadcast นำไปกระจาย
     # หากผู้ใช้หลุดการเชื่อมต่อ จะลบออกจากระบบและแจ้งให้คนอื่นๆ ทราบ
-    while True: 
-        try: 
+    while True:
+        try:
             message = client.recv(1024)  # client.recv(1024) คือการรับข้อความจาก client แบบ buffer size 1024 bytes
             broadcast(message) # broadcast(message) คือการส่งข้อความไปยัง client ทุกคนที่กำลังเชื่อมต่ออยู่
 

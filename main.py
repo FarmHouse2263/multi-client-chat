@@ -30,7 +30,7 @@ class ChatGUI:
         
         # อัปเดตสถานะหน้าต่างเพื่อคำนวณจุดกึ่งกลางหน้าจอได้อย่างแม่นยำ
         dialog.update_idletasks() 
-
+        
         dialog_width = 500
         dialog_height = 600
         screen_width = dialog.winfo_screenwidth()
@@ -56,7 +56,7 @@ class ChatGUI:
 
         # ช่องกรอก IP
         ip_entry = tk.Entry(container, font=("Arial", 12), justify="center", bg="#40444B", fg="white", insertbackground="white", borderwidth=0)
-        ip_entry.insert(0, "[IP_ADDRESS]") # ตั้งค่าเริ่มต้นเป็น localhost
+        ip_entry.insert(0, "127.0.0.1") # ตั้งค่าเริ่มต้นเป็น localhost
         ip_entry.pack(ipadx=10, ipady=5, pady=(0, 15))
 
         # ป้ายข้อความชื่อเล่น
