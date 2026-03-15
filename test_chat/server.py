@@ -9,7 +9,7 @@ import json
 import time
 from datetime import datetime
 
-HOST = '0.0.0.0'
+HOST = '127.0.0.1'
 PORT = 9999
 
 clients = {}       # username -> socket
